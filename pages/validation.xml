@@ -17,7 +17,7 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
                 <p>Encoded in TEI.</p>
             </sourceDesc>
         </fileDesc>       <revisionDesc>       <change who="PL" when="2018-04-30">first version of guidelines from Wiki</change>     
-        <change>updated the information on validation through CI</change></revisionDesc>
+        <change who="ES" when="2026-05-08">updated the information on validation through CI</change></revisionDesc>
     </teiHeader>
     <text>
         <body xml:id="validation">
