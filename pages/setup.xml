@@ -18,7 +18,8 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
             <p>transformed to TEI documentation with XSLT by Pietro Liuzzo</p>
          </sourceDesc>
       </fileDesc>       <revisionDesc>       <change who="PL" when="2018-04-30">first version of guidelines from Wiki</change>
-        <change who="DR" when="2019-06-24">Corrected typos</change></revisionDesc>
+        <change who="DR" when="2019-06-24">Corrected typos</change>
+      <change who="ES" when="2026-12-02">Added more tips on Oxygen</change></revisionDesc>
    </teiHeader>
    <text>
       <body xml:id="setup">
@@ -26,7 +27,7 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 work for the project</p>
 <p>You will need:
 <list><item>an account in GitHub (github.com)</item>
-<item>Atom (or Oxygen with a licence for it)</item>
+<item>An XML editor (preferably Oxygen with a licence for it)</item>
 <item>an account in Zotero</item></list>
 </p>
 <div type="level2">
@@ -185,27 +186,16 @@ work for the project</p>
   <p>There are templates provided to guide you in writing a nice and understandable issue.</p>
 
 </div>
-<div type="level2">
-  <head>Atom</head>
-  <p>You can use <ref target="https://atom.io/">Atom</ref> to edit
-  files, but to validate and get schema related support (like
-  autocompletion) you will need to install a package.</p>
-  <p><ref target="https://atom.io/packages/linter-autocomplete-jing">linter-autocomplete-jing</ref> Normally, Atom will install dependencies for you, if it fails to do so, at the moment, the current version of this package needs Java to be installed on your machine, and the following additional packages: busy-signal, intentions, linter, linter-ui-default.</p>
-  <p>once you have Atom installed, inside Atom, go to settings (or
-  preferences on mac), then click on + install on the left and search
-  the above string.</p>
-  <p>It will find the package. Click on install and say yes to
-  dependencies installation requests.</p>
-  <p>You will then see errors messages and will get the autocompletion.
-  it works very well!</p>
-  <p>Note also that if you open a folder as project in atom, which is a git repository, you will be able to pull and push directly in ATOM, using the Github package which is shipped with it. It is awesome.</p>
-  <p>Just click on the arrows pointing up and down in the bottom right corner and you will have all in one place.</p>
-</div>
+
 <div type="level1">
   <head>Oxygen</head>
   <p>Oxygen is a text editor which is very smart with XML.
   Oxygen is designed to help you write XML and it does it wonderfully, 
-  with all possible tools to help you in your workflow. Very often
+  with all possible tools to help you in your workflow. </p>
+  <p>Check <ref target="https://www.oxygenxml.com/doc/versions/29.0/ug-editor/topics/getting-started-intro.html">Oxygen Guidelines</ref> for a better work experience.</p>
+  <p>Important: if you work with non-occidental languages you might need to set up the default display font, selecting a UNICODE font that contains all the characters you need. Some of the pan-UNICODE fonts include
+    <ref target="https://www.fontspace.com/code2000-font-f13284">Code2000</ref> or <ref target="https://github.com/satbyy/go-noto-universal/releases">Noto</ref>, install the one you like best and tell your Oxygen to use it by going to <ref target="https://www.oxygenxml.com/doc/versions/29.0/ug-editor/topics/preferences.html">Options - > Preferences  - > Appearance -> Fonts  -> Editor / Choose</ref>.</p>
+  <p>Very often
   you will only use a few of the options provided. Some things you might
   find useful to know:</p>
   <p>You can create a project and add to it your folders, so you can
@@ -261,7 +251,8 @@ CTRL+/</item>
   on the side of the document to go to that point and read the
   message. Often this is enough, if you don't understand where the
   problem is, ask.</p>
-
+  <p>For advanced users of Oxygen: if you understand <ref target="https://www.w3schools.com/xml/xpath_intro.asp">xPath</ref> you can use the built-in search options for all the types of searches you would otherwise run in your web application. </p>
+  <p>You can also use built-in or custom <ref target="https://www.oxygenxml.com/doc/versions/29.0/ug-editor/topics/xml-transformation-with-xslt.html">transformation scenarios</ref> to produce HTML or PDF from your XML data.</p>
   <div type="level2">
     <head>Special Characters and letters with diacritics</head>
     <p>You might need to type one of the following</p>
