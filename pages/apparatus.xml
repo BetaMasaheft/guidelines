@@ -8,7 +8,7 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
       <fileDesc>
          <titleStmt>
             <title>Critical Apparatus</title>
-            <author>Pietro Liuzzo</author>
+
          </titleStmt>
          <publicationStmt>
             <p/>
@@ -19,81 +19,122 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
          </sourceDesc>
       </fileDesc>
       <revisionDesc>
-        <change who="PL" when="2018-04-30">first version of guidelines from Wiki</change>
+         <change who="PL" when="2018-04-30">first version of guidelines from Wiki</change>
+         <change who="ES" when="2026-12-15">more details on apparatus encoding, see issue
+            https://github.com/BetaMasaheft/Documentation/issues/3461</change>
       </revisionDesc>
    </teiHeader>
    <text>
       <body xml:id="text-apparatus">
-<div type="level2">
-   <head>Critical Apparatus</head>
-   <p>The Critical Apparatus is typically part of a <ref target="works">Work</ref> file, but  <ref target="manuscripts">manuscript</ref> transcriptions can
-contain a critical apparatus as well.</p>
-   <p>We follow the TEI guidelines for
-<ref target="http://www.tei-c.org/Vault/P5/2.9.1/doc/tei-p5-doc/en/html/TC.html#TCAPLK">Location
-Referenced External Apparatus</ref> when adding apparatus notes to
-manuscript transcriptions. <att>wit</att> shall
-contain the ID associated to the manuscript in
-<gi>witness</gi>. This is usefully also the
-abbreviation of the manuscript to be used in the apparatus.</p>
-   <p>Follow instead for critical edition (i.e. text in a work
-record) the
-<ref target="http://www.tei-c.org/Vault/P5/2.9.1/doc/tei-p5-doc/en/html/TC.html#TCAPPS">inline
-parallel segmentation method</ref>, pointing to the IDs of
-<gi>witnesses</gi> in that record.</p>
-   <p>a sample file is the
-<ref target="LIT3122Galaw" type="bm">Chronicle
-of Galawdewos</ref> or the <ref target="LIT4915PhysA" type="bm">Dǝrsān za-bǝṣuʿ Fisālgos</ref>
-   </p>
-   <egXML xmlns="http://www.tei-c.org/ns/Examples">
-     <div type="edition" xml:lang="gez" xml:id="ed2" resp="MV">
-     <div type="textpart" subtype="chapter" xml:id="ed2ch4" n="4" corresp="NAR0013pelican">
-     <div type="textpart" subtype="sentence" xml:id="ed2ch4se1" n="1">
-     <ab>
-     <app>
-     <lem wit="#W">፬ፍካሬ፡</lem>
-     <rdg wit="#L #P">፫ፍካሬ፡</rdg>
-     </app>
-     በእንተ፡ ዖፍ፡ ዘስሙ፡ ጰልቃን፡ ዘውእቱ፡ ግራብ።
-     </ab>
-     </div>
-     .....
-     </div>
-     </div>
+         <div type="level2">
+            <head>Critical Apparatus</head>
+            <p>The Critical Apparatus is typically part of a <ref target="works">Work</ref> file,
+               but <ref target="manuscripts">manuscript</ref> transcriptions can contain a critical
+               apparatus as well.</p>
+            <p>We follow the TEI guidelines for <ref
+                  target="http://www.tei-c.org/Vault/P5/2.9.1/doc/tei-p5-doc/en/html/TC.html#TCAPLK"
+                  >Location Referenced External Apparatus</ref> when adding apparatus notes to
+               manuscript transcriptions. <att>wit</att> shall contain the ID associated to the
+               manuscript in <gi>witness</gi>. This is usefully also the abbreviation of the
+               manuscript to be used in the apparatus.</p>
+            <p>Follow instead for critical edition (i.e. text in a work record) the <ref
+                  target="http://www.tei-c.org/Vault/P5/2.9.1/doc/tei-p5-doc/en/html/TC.html#TCAPPS"
+                  >inline parallel segmentation method</ref>, pointing to the IDs of
+                  <gi>witnesses</gi> in that record. You must state this in the
+                  <gi>encodingDesc</gi>.</p>
+            <p>a sample file is the <ref target="LIT3122Galaw" type="bm">Chronicle of
+                  Galawdewos</ref> or the <ref target="LIT4915PhysA" type="bm">Dǝrsān za-bǝṣuʿ
+                  Fisālgos</ref>
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+               <variantEncoding method="parallel-segmentation" location="internal"/>
+               <!-- ... -->
+               <div type="edition" xml:lang="gez" xml:id="ed2" resp="MV">
+                  <div type="textpart" subtype="chapter" xml:id="ed2ch4" n="4"
+                     corresp="NAR0013pelican">
+                     <div type="textpart" subtype="sentence" xml:id="ed2ch4se1" n="1">
+                        <ab>
+                           <app>
+                              <lem wit="#W">፬ፍካሬ፡</lem>
+                              <rdg wit="#L #P">፫ፍካሬ፡</rdg>
+                           </app> በእንተ፡ ዖፍ፡ ዘስሙ፡ ጰልቃን፡ ዘውእቱ፡ ግራብ። </ab>
+                     </div> ..... </div>
+               </div>
+            </egXML>
 
-   </egXML>
-   
-   <p>Note that in the above example there are more than one <tag>div type="edition"</tag>
-   each with an <att>xml:id</att> starting with 'ed' and that a <att>resp</att> has also been used to distinguish the two.</p>
-   <p>The  <tag>div type="textpart" subtype="chapter"</tag> has been associated to a <ref target="narratives">narrative unit</ref>.</p>
-   <p>The apparatus is inline and the <att>wit</att> provides always pointers to the <gi>witness</gi> elements with that ID which point to the correct manuscript using its ID.</p>
-   <p>To separate different types of apparatus notes, use the
-attribute <att>type</att>.</p>
-<egXML xmlns="http://www.tei-c.org/ns/Examples">
-<ab>
-  ....
-  <app>
-  <lem wit="#B #C #F #L #O #P">ወቡሩክ፡</lem>
-  <rdg wit="#T">
-  <note>om.</note>
-  </rdg>
-  <rdg wit="#F">
-  <note>add.</note>
-  አብ፡ ወወልድ፡ ወመንፈስ፡ ቅዱስ፡
-  </rdg>
-  </app>
-  <app>
-  <lem wit="#B #C #L #O #P">በአፈ፡ ኵሉ፡ ፍጥረት</lem>
-  <rdg wit="#F #T">
-  <note>om.</note>
-  </rdg>
-  </app>
-  <app type="punctuation">
-  <lem wit="#C #O">።</lem>
-  </app>
-  ....
-  </ab>
-</egXML>
-</div>
-</body>
-</text>
+            <p>Note that in the above example there are more than one <tag>div type="edition"</tag>
+               each with an <att>xml:id</att> starting with 'ed' and that a <att>resp</att> has also
+               been used to distinguish the two.</p>
+            <p>The <tag>div type="textpart" subtype="chapter"</tag> has been associated to a <ref
+                  target="narratives">narrative unit</ref>.</p>
+            <p>The apparatus is inline and the <att>wit</att> provides always pointers to the
+                  <gi>witness</gi> elements with that ID which point to the correct manuscript using
+               its ID.</p>
+            <p>In the Bm project, we recommend the use of positive critical apparatus, where all
+               readings are explicitly linked to a manuscript witness, except for the cases when the
+               critical reading is a conjecture by the editor. In this case, the <att>resp</att>
+               attribute must be filled.</p>
+            <p>To separate different apparatus levels, use the attribute <att>type</att>, that can
+               be associated with <gi>app</gi> or also <gi>rdg</gi>. You may distinguish between <att>type</att><list>
+                  <item>substantive</item>
+                  <item>orthographic</item>
+                  <item>punctuation</item>
+               </list>. Note that while the <att>type</att> is optional in the schema, so that also
+               single apparatus is possible, if you decide to distinguish between the levels you
+               must always provide the <att>type</att> (or it will use "substantive" as
+               default).</p>
+            <p>For other apparatus types use <gi>note</gi> with <att>type</att><list>
+                  <item>testium</item>
+                  <item>commentary</item>
+                  <item>source</item>
+                  <item>parallel</item>
+               </list></p>
+            <p>For <gi>rdg</gi>, editors can also specify the <att>cause</att>, which is especially
+               important to highlight omissions and additions. Possible <att>cause</att> values
+               include <list>
+                  <item>addition</item>
+                  <item>omission</item>
+                  <item>inversion</item>
+                  <item>intervention</item>
+                  <item>dittography</item>
+                  <item>haplography</item>
+                  <item>homeoteleuton</item>
+                  <item>ellipsis</item>
+                  <item>expansion</item>
+                  <item>rubrication_missing</item>
+                  <item>abbreviation_loss</item>
+               </list></p>
+            <p>If a <gi>lem</gi> (or <gi>rdg</gi>) is supported or witnessed by a published source
+               or a secondary transmission, editors may specify the <att>source</att>, which may be
+               different from the manuscripts used for the edition.</p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+               <variantEncoding method="parallel-segmentation" location="internal"/>
+               <!-- ... -->
+               <ab> .... <app>
+                     <lem wit="#B #C #F #L #O #P">ወቡሩክ፡</lem>
+                     <rdg wit="#T" type="substantive" cause="omission"/>
+                     <rdg wit="#F" type="substantive" cause="addition">አብ፡ ወወልድ፡ ወመንፈስ፡ ቅዱስ፡ </rdg>
+                  </app>
+                  <app type="substantive">
+                     <lem wit="#B #C #L #O #P">በአፈ፡ ኵሉ፡ </lem>
+                     <rdg wit="#F #T" cause="omission"/>
+                  </app>
+                  <app>
+                     <lem wit="#B #C #L #P">ፍጥረት፡</lem>
+                     <rdg wit="#F #T" type="substantive" cause="omission"/>
+                     <rdg wit="#O" type="punctuation">ፍጥረት።</rdg>
+                  </app> .... </ab>
+            </egXML>
+            <p>If you want to comment on a separate <gi>rdg</gi> in a particular <att>wit</att>, you
+               can add a <gi>witDetail</gi> element </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+               <app type="substantive">
+                  <lem wit="#El #Hg">Experience</lem>
+                  <witDetail wit="#El">Ornamental capital.</witDetail>
+                  <rdg wit="#Ha4">Experiens</rdg>
+               </app>
+            </egXML>
+         </div>
+      </body>
+   </text>
 </TEI>
