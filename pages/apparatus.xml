@@ -101,6 +101,7 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
                   <item>homeoteleuton</item>
                   <item>ellipsis</item>
                   <item>expansion</item>
+                  <item>rubrication_missing</item>
                   <item>abbreviation_loss</item>
                </list></p>
             <p>If a <gi>lem</gi> (or <gi>rdg</gi>) is supported or witnessed by a published source
